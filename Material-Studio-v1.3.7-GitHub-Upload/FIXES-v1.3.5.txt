@@ -1,0 +1,10 @@
+Material Studio v1.3.5 – Fast Gemini response
+
+- Added instant local responses for common greetings and thanks; these do not call the API.
+- Switched Gemini chat from generateContent to streamGenerateContent (SSE).
+- Added renderer progress notification when the first streamed response chunk arrives.
+- Reduced chat output budget and limited project context to the fields needed for material commands.
+- Kept image editing on its separate, slower image-generation path.
+- No arbitrary timeout was added; long requests continue until completion or a real network failure.
+
+Validation performed: Node syntax checks for main.js, preload.js, all 16 inline scripts, and ZIP integrity. Live Gemini API and Windows GUI tests were not available in this environment.

@@ -1,0 +1,13 @@
+name = "material-studio-review"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "material-studio-reviews"
+database_id = "2ca5a709-19e0-4139-9d56-f3d4365fe698"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/", "/index.html", "/api", "/api/*", "/health"]

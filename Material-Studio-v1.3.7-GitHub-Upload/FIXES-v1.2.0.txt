@@ -1,0 +1,17 @@
+Material Studio v1.2.0 — AI Assistant integration
+
+Added:
+- Integrated AI Assistant panel inside the existing Material Studio workspace.
+- Arabic/English natural-language assistant using OpenAI Responses API with strict structured JSON output.
+- AI can select materials, update material metadata and HEX colors, add materials, export PDF, export standalone HTML, and save projects.
+- The assistant receives a compact read-only snapshot of current material/view context and recent chat turns.
+- API key is stored encrypted with Electron safeStorage in the OS-backed user data area; it is never exposed to the renderer.
+- No delete action is exposed to the AI.
+
+Important scope note:
+- This version edits Material Studio material-board records, sample swatch color metadata, markers, and project exports. It does not repaint pixels in the original render/photo. Actual render retouching requires a separate image-editing workflow.
+- OpenAI API usage requires an API key and separate API billing.
+- GUI testing on Windows is still required; this build was checked for archive integrity and JavaScript syntax in this environment.
+
+Preserved:
+- Existing Material Studio workspace, project format, PDF export, HTML export, Save As, Backup now, presentation tools, markers, notes, and original editing features.

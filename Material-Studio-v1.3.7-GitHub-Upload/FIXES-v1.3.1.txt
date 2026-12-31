@@ -1,0 +1,5 @@
+Material Studio v1.3.1
+- Fixed Gemini API key validation: no hard-coded key-format regex.
+- The app now verifies the key against the Gemini Developer API models endpoint before encrypted storage. This check does not generate content or consume generation tokens.
+- Clearer error messages distinguish invalid keys, project/API permission restrictions, and quota limits.
+- AI provider remains Google Gemini; no OpenAI calls are used.

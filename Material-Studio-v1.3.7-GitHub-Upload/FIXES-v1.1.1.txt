@@ -1,0 +1,11 @@
+Material Studio v1.1.1 — Text / Notes interaction fix
+
+- Text / Note tool now places content when clicking directly on the image, including over the image element rather than only empty stage pixels.
+- The text layer is an absolute overlay and no longer participates in the stage layout.
+- Text / Notes are independently stored per view in the project data and default to hidden in Presentation.
+- Click a note in Select mode to select it; drag to reposition; double-click or use Edit Text to edit it.
+- Use Show in Presentation / Hide from Presentation to independently control whether the selected note appears in Presentation.
+- Delete Note removes only the selected note.
+- Existing project persistence and Electron project structure are retained.
+
+Validation: JavaScript syntax and ZIP integrity checks passed. A full interactive Electron/Windows GUI test was not available in this build environment.

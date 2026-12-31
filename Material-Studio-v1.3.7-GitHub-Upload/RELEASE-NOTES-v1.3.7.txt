@@ -1,0 +1,6 @@
+Material Studio v1.3.7
+- Added bounded automatic retries for transient Gemini API errors (408, 429, 500, 502, 503, 504) and temporary network failures.
+- Uses exponential backoff with jitter and honors Retry-After when provided.
+- Applied to Gemini chat streaming and image editing requests.
+- Does not retry invalid key, permission, malformed request, or other permanent 4xx errors.
+- After the retry budget, returns the real final error; image remains unchanged unless an actual edited image is received.
