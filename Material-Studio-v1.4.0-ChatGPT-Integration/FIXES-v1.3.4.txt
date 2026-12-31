@@ -1,0 +1,11 @@
+Material Studio v1.3.4 – Gemini wait and current-render editing
+
+- Removed the fixed 45-second abort from Gemini text requests. Requests are allowed to complete without an application-imposed timeout.
+- Added a live elapsed-time indicator while the assistant is waiting.
+- Added a dedicated image-editing action for the currently selected still-image view.
+- Sends the active view image and the user's edit instruction to Google's Nano Banana 3 image model through the Interactions API.
+- Applies the returned image to that view and records the original in the existing Undo history.
+- If the image service rejects the request or returns no image, the original render is preserved and a clear error is shown.
+- Existing project, materials, marker, PDF and HTML features remain in place.
+
+Important: Google may require paid-tier access or billing for image-generation models even when text Gemini models work on the free tier. The application does not bypass Google's quotas or billing rules.

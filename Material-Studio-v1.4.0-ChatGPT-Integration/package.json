@@ -1,0 +1,65 @@
+{
+  "name": "material-studio",
+  "version": "1.4.0",
+  "description": "Material Studio with Sign in with ChatGPT for assistant actions and Gemini image editing",
+  "main": "main.js",
+  "author": "Material Studio",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.materialstudio.desktop",
+    "productName": "Material Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "chatgpt-auth.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Material-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Material Studio"
+    },
+    "fileAssociations": [
+      {
+        "ext": "mstudio",
+        "name": "Material Studio Project",
+        "description": "Material Studio project file",
+        "role": "Editor"
+      }
+    ]
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "chatgpt-auth.js",
+    "app/**/*",
+    "cloudflare-worker/**/*",
+    "package.json"
+  ]
+}

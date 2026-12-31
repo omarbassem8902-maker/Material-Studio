@@ -1,0 +1,5 @@
+Material Studio v1.1.3
+
+Fixed Text / Note entry and editing for Electron. Replaced browser prompt() dialogs with an in-app text editor containing a multiline text area and Save/Cancel controls. Ctrl+Enter (or Cmd+Enter) saves; Escape cancels. Existing note placement, storage, dragging, and Presentation visibility behavior are preserved.
+
+Validation: all inline JavaScript blocks passed node --check; ZIP integrity passed. Full Windows GUI interaction test was not available in this environment.

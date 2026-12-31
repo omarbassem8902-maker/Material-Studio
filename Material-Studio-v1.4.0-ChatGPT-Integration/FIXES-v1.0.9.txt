@@ -1,0 +1,14 @@
+Material Studio v1.0.9 — update notes
+
+- Preserved the complete Electron project structure and Cloudflare Worker files.
+- Updated the Electron package version to 1.0.9.
+- Strengthened PDF export file writing with a temporary output file, size verification, and atomic rename; success is returned only after the completed PDF exists.
+- PDF material cards now include saved category, supplier, code, finish, and notes. Presentation-enabled notes are also listed with their corresponding reference images.
+- Notes are raised above the image layer, can be edited by double-click or the Edit Note control, and retain the existing drag, delete, and Show in Presentation controls.
+- Material Details persistence now retains category, supplier, code, finish, notes, and multiple selected material images while keeping the legacy swatch field.
+- Ctrl+S reports “Project Saved” only after the Electron save-project IPC reports success. The existing first-save Save As and subsequent same-file save behavior is retained.
+- Share with Client and Client Reviews controls are hidden without removing their underlying cloud/review implementation.
+- JavaScript syntax checks passed for main.js, preload.js, Cloudflare Worker source, and all inline scripts in app/board.html.
+
+Validation limitation:
+- This source package was syntax-checked, but a Windows Electron runtime build and interactive GUI smoke test were not run in this environment.

@@ -1,0 +1,21 @@
+Material Studio v1.1.0 — PDF and Notes Repair
+
+1. PDF export
+- Improved hidden Chromium preview loading and failure reporting.
+- Waits for page load, fonts, and image completion before printing.
+- Verifies the generated PDF signature and file size before reporting success.
+- Handles exporting over an existing PDF on Windows.
+- Uses a unique temporary output file and cleans it up after export.
+
+2. Notes / Text
+- Removed duplicate and conflicting v1.0.9 completion scripts.
+- Fixed note editing to use the application's actual shared project state rather than window properties that were never exported.
+- Added a reliable Edit Note control and double-click editing.
+- Improved note layer stacking and pointer hit-testing so notes can be selected and dragged.
+- Saves note text and coordinates through the existing project storage flow.
+
+3. Validation
+- Node syntax checks passed for main.js and preload.js.
+- All 15 inline scripts in app/board.html passed node syntax checks.
+- ZIP integrity and required Electron files checked.
+- A full interactive Electron/Windows GUI run was not available in this environment; therefore PDF printing and mouse interaction still require final confirmation on the target Windows installation.

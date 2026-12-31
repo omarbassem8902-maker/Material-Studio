@@ -1,0 +1,5 @@
+Material Studio v1.3.6
+- Fixed image-edit action execution: pass the user's request into runActions instead of referencing an undefined variable.
+- Replaced the incompatible Interactions API request with the documented Gemini Developer API generateContent image-editing request, which accepts an AI Studio API key.
+- Parse returned image bytes from candidates[0].content.parts[].inlineData and only update the active view when an actual image is returned.
+- Original view remains untouched if the API fails or returns text without an image.

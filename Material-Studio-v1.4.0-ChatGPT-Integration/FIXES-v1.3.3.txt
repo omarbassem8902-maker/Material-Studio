@@ -1,0 +1,6 @@
+Material Studio v1.3.3 – Gemini structured response fix
+- Increased Gemini output budget from 1000 to 4096 tokens to reduce truncated JSON responses.
+- Added finish-reason diagnostics for MAX_TOKENS and safety-filter responses.
+- Added response shape validation before any action is executed.
+- Malformed or incomplete JSON responses are rejected safely; no partial actions are applied.
+- Preserved the existing Gemini API key storage and existing project features.

@@ -1,0 +1,11 @@
+Material Studio v1.1.2 — Text / Note placement fix
+
+- Added a dedicated transparent text-placement surface above the image/video and below note labels.
+- The placement surface captures clicks while the Text tool is active, including on video-backed views where native video controls could intercept pointer input.
+- The surface is disabled outside Text mode and in Presentation mode, so normal marker selection and image interaction remain available.
+- Existing note data, per-note Presentation visibility, editing, dragging, and local save behavior are preserved.
+
+Validation:
+- All inline JavaScript blocks passed Node syntax checks.
+- ZIP integrity and required Electron files are checked in the delivery archive.
+- A full Windows Electron GUI interaction test was not available in this environment.

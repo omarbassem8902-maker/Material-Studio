@@ -1,0 +1,7 @@
+Material Studio v1.1.4
+
+Desktop toolbar cleanup:
+- Removed the Backup folder button.
+- Removed the Restore Backup button.
+- Kept Backup now and Save As.
+- Existing backup creation and Save As behavior remain unchanged.

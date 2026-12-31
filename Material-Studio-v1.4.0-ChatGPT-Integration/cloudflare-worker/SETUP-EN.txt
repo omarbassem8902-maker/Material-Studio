@@ -1,0 +1,54 @@
+MATERIAL STUDIO – FREE CLOUDFLARE WORKERS DEPLOYMENT
+
+This service publishes client-review links on a free workers.dev address. No custom domain is required.
+
+REQUIREMENTS
+- A free Cloudflare account: https://dash.cloudflare.com/sign-up
+- Node.js LTS installed on Windows: https://nodejs.org/
+- The Material Studio desktop app.
+
+ONE-TIME DEPLOYMENT
+1. Open a terminal in this cloudflare-worker folder.
+2. Install dependencies:
+     npm install
+3. Sign in to Cloudflare:
+     npx wrangler login
+   Complete the browser authorization.
+4. Create the D1 database:
+     npx wrangler d1 create material-studio-reviews
+   Cloudflare prints a database_id. Copy it into wrangler.toml, replacing
+   REPLACE_WITH_YOUR_D1_DATABASE_ID.
+5. Create the database tables:
+     npx wrangler d1 execute material-studio-reviews --remote --file=./schema.sql
+6. Generate a private owner key in a second terminal:
+     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   Copy the generated value somewhere safe. Do not share it with clients.
+7. Save it as a Cloudflare secret (Wrangler prompts for the value):
+     npx wrangler secret put OWNER_API_KEY
+8. Deploy:
+     npx wrangler deploy
+
+Wrangler prints the public URL, similar to:
+  https://material-studio-review.YOUR-SUBDOMAIN.workers.dev
+
+CONNECT MATERIAL STUDIO
+1. Open Material Studio and click Share with Client.
+2. Enter the Worker URL printed by Wrangler (without a trailing slash).
+3. Enter the same OWNER_API_KEY value created in step 6.
+4. Click Save and Test Connection.
+5. Use Share with Client to create a review link. Copy it and send it to the client.
+6. Use Client Reviews to compare, accept, or reject submitted reviews.
+
+IMPORTANT SECURITY NOTES
+- The OWNER_API_KEY is a private administrator credential. Never put it in a client link or send it to a client.
+- The desktop app stores this key in its local application settings file on that Windows computer. Keep the Windows account protected.
+- Client links contain unguessable access tokens. Anyone who has a link can access that review, so share links only with the intended client.
+- Do not delete the D1 database: it contains review records.
+- Free Workers usage limits apply. Cloudflare currently documents 100,000 Worker requests per day on the Free plan; D1 has separate read/write limits.
+- This first integration supports client editing of material names and colors plus notes. It does not implement image replacement or granular per-item approval.
+
+UPDATING THE SERVICE
+After editing the Worker or client portal files, run:
+  npx wrangler deploy
+
+If the owner key is lost, create a new one and run `npx wrangler secret put OWNER_API_KEY`, then update the key in Material Studio Sharing Settings.

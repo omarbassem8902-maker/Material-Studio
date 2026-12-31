@@ -1,0 +1,10 @@
+Material Studio v1.4.0 — ChatGPT plan sign-in
+
+- Added Sign in with ChatGPT for locally run open-source applications using OAuth Authorization Code + PKCE.
+- Added first-time dynamic client registration, stable per-installation host ID, state/nonce validation, ID-token signature validation against OpenAI JWKS, and granted-scope checks.
+- ChatGPT access and refresh tokens are encrypted using Electron safeStorage in the main process. Refresh-token rotation is persisted atomically.
+- Assistant chat and supported project actions now use the account's available ChatGPT model catalog and streamed Responses API; requests set store=false and stream=true and require response.completed before parsing or executing actions.
+- Gemini remains a separate optional provider for actual render/image editing only.
+- Added account status, sign-in, sign-out, and usage-management controls to AI settings.
+
+Validation: JavaScript syntax checks and static package checks performed. Live OAuth, ChatGPT plan inference, Gemini image editing, and Windows GUI/installer tests require a Windows machine, internet access, and a user-authorized eligible ChatGPT account; they have not been claimed as tested here.

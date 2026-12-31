@@ -1,0 +1,8 @@
+Material Studio v1.0.8
+PDF export fix
+
+- Fixed a PDF export hang caused by waiting for requestAnimationFrame in a hidden Electron BrowserWindow.
+- Disabled background throttling for the dedicated PDF renderer.
+- Added bounded font/image readiness waits and a PDF rendering timeout with a useful error message.
+- Filtered video sources out of the PDF reference-image list; only still images are placed there.
+- Kept the independent A4 Material Board layout and native Save PDF dialog.

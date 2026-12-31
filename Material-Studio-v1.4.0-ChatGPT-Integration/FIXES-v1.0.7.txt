@@ -1,0 +1,23 @@
+MATERIAL STUDIO v1.0.7 – FIXES
+
+1) PDF export
+- Generates a separate print-ready A4 PDF document, not a printout of the editor UI.
+- Includes a project cover, original/reference images, and numbered material cards.
+- Waits for embedded images and fonts before PDF generation and validates the resulting PDF.
+
+2) Ctrl+S project saving
+- The first Ctrl+S opens Save Project to choose a .mstudio file.
+- Later Ctrl+S presses save directly to the same .mstudio file.
+- Save As updates the active project path for subsequent Ctrl+S saves.
+
+3) Save Material Details
+- Commits category, material code, supplier, finish, and notes together with the existing material name, number, and sample image.
+- Persists the updated material to local project storage.
+
+BUILD
+- On Windows, run BUILD-WINDOWS.bat.
+- The script installs npm dependencies and builds the Windows installer into the release folder.
+
+VALIDATION NOTE
+- JavaScript syntax checks and ZIP integrity checks passed during preparation.
+- Runtime PDF printing and Windows installer execution still need to be verified on a Windows machine with Electron dependencies installed.
